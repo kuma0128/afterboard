@@ -1,0 +1,80 @@
+[
+  {
+    "name": "Edited",
+    "n": 32,
+    "flagNearSign": 32,
+    "anyFlag": 32,
+    "recheck": 0,
+    "latestMinus": 32,
+    "voteMinus": 0,
+    "current": 32,
+    "earlier": 0,
+    "missing": 0,
+    "split": 0
+  },
+  {
+    "name": "Unchanged",
+    "n": 32,
+    "flagNearSign": 0,
+    "anyFlag": 0,
+    "recheck": 0,
+    "latestMinus": 0,
+    "voteMinus": 0,
+    "current": 32,
+    "earlier": 0,
+    "missing": 0,
+    "split": 0
+  },
+  {
+    "name": "Edited, fine and pale",
+    "n": 32,
+    "flagNearSign": 32,
+    "anyFlag": 32,
+    "recheck": 0,
+    "latestMinus": 26,
+    "voteMinus": 0,
+    "current": 32,
+    "earlier": 0,
+    "missing": 0,
+    "split": 0
+  },
+  {
+    "name": "Unchanged, large corner errors",
+    "n": 32,
+    "flagNearSign": 30,
+    "anyFlag": 32,
+    "recheck": 31,
+    "latestMinus": 2,
+    "voteMinus": 1,
+    "current": 32,
+    "earlier": 0,
+    "missing": 0,
+    "split": 0
+  },
+  {
+    "name": "Edited, last view blocked",
+    "n": 32,
+    "flagNearSign": 0,
+    "anyFlag": 0,
+    "recheck": 0,
+    "latestMinus": 0,
+    "voteMinus": 0,
+    "current": 0,
+    "earlier": 32,
+    "missing": 0,
+    "split": 0
+  },
+  {
+    "name": "Edited, all blocked",
+    "n": 32,
+    "flagNearSign": 0,
+    "anyFlag": 0,
+    "recheck": 0,
+    "latestMinus": null,
+    "voteMinus": null,
+    "current": 0,
+    "earlier": 0,
+    "missing": 32,
+    "split": 0
+  }
+]

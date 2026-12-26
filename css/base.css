@@ -1,0 +1,210 @@
+:root {
+  --page: #ffc91f;
+  --page-line: #c99300;
+  --ink: #131313;
+  --paper: #fff;
+  --film: #0d0d0e;
+  --film-perf: #29292b;
+  --film-line: #3a3a3d;
+  --pencil: #e0281a;
+  --newest: #2f5bff;
+  --display: Bahnschrift, "DIN Alternate", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --text: "Sitka Text", Charter, "Iowan Old Style", Georgia, serif;
+  --aspect: 1.6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 16px/1.4 var(--text);
+}
+
+h1,
+h2,
+p,
+ol,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+canvas,
+svg {
+  display: block;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 16px/1 var(--display);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.btn.solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn.solid:hover:not(:disabled) {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn.quiet {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.btn.small {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 15px;
+}
+
+.btn.dark {
+  border-color: #6b6b70;
+  color: #f4f4f2;
+}
+
+.btn.dark:hover:not(:disabled) {
+  background: #f4f4f2;
+  color: var(--ink);
+}
+
+.btn.dark.armed {
+  border-color: var(--pencil);
+  background: var(--pencil);
+  color: #fff;
+}
+
+.btn.yellow {
+  border-color: var(--page);
+  background: var(--page);
+  color: var(--ink);
+}
+
+.btn.yellow:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: #fff;
+  background: #fff;
+}
+
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.swatch.hatch {
+  background: repeating-linear-gradient(135deg, var(--ink) 0 2.5px, #fff 2.5px 5px);
+  outline: 1px solid var(--ink);
+}
+
+/* Appears only when the script never starts. The script removes it. */
+.boot-note,
+.no-script {
+  position: fixed;
+  inset: auto 16px 16px;
+  z-index: 10;
+  max-width: 560px;
+  padding: 14px 16px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.boot-note {
+  visibility: hidden;
+  animation: reveal 0s linear 2.5s forwards;
+}
+
+@keyframes reveal {
+  to {
+    visibility: visible;
+  }
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .btn.small {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

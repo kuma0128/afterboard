@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffc91f">
+  <meta name="description" content="Build one whiteboard from two to four photos of it. Every patch keeps its source.">
+  <title>Afterboard</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sheet.css">
+  <link rel="stylesheet" href="css/bench.css">
+  <link rel="stylesheet" href="css/line.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <main class="sheet" id="sheet">
+    <header class="bar">
+      <p class="mark">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" class="mark-tile"/>
+          <rect x="6" y="13.5" width="20" height="5" class="mark-now"/>
+          <path d="M13.5 6h5v5.2h-5zM13.5 20.8h5V26h-5z" class="mark-was"/>
+        </svg>
+        Afterboard
+      </p>
+      <div class="bar-actions">
+        <button type="button" class="btn quiet" id="swapBtn" hidden>See the example</button>
+        <button type="button" class="btn" id="checkLine" disabled>Check a line</button>
+        <button type="button" class="btn" id="saveBtn" disabled>Save <span class="wide-only">image</span></button>
+        <button type="button" class="btn solid" id="ownBtn">Use my photos</button>
+      </div>
+    </header>
+
+    <section class="head" aria-labelledby="headline">
+      <h1 id="headline"><span>Two photos say plus.</span> <span>The last one says minus.</span></h1>
+      <p id="subline">With plus, ice never melts. With minus, it melts when warm enough.</p>
+    </section>
+
+    <section class="strip" aria-label="Photos, oldest first">
+      <ol id="stripList"></ol>
+      <p id="stripNote">Drawn example. Not real photos.</p>
+    </section>
+
+    <section class="work" aria-label="Finished board">
+      <div class="board-col">
+        <div class="board-top">
+          <fieldset class="tabs">
+            <legend class="sr">Board view</legend>
+            <label><input type="radio" name="view" value="latest" checked><span>Latest view</span></label>
+            <label><input type="radio" name="view" value="majority"><span>Majority vote</span></label>
+            <label><input type="radio" name="view" value="map"><span>Source map</span></label>
+          </fieldset>
+          <p id="boardNote" aria-live="polite"></p>
+        </div>
+        <div class="board" id="board" tabindex="0" role="application" aria-label="Board. Arrow keys move the loupe." aria-describedby="loupeTitle loupeNote">
+          <canvas id="boardCanvas" width="1440" height="900" aria-hidden="true"></canvas>
+          <svg id="boardMarks" aria-hidden="true"></svg>
+          <div id="boardTags" aria-hidden="true"></div>
+          <p class="busy" id="busy" role="status">Drawing the example</p>
+        </div>
+        <ul class="legend" id="legend" aria-label="Share of the board from each photo"></ul>
+      </div>
+
+      <aside class="loupe" aria-labelledby="loupeTitle">
+        <h2 id="loupeTitle">Loupe</h2>
+        <p id="loupeNote">Tap the board to compare photos.</p>
+        <ol id="loupeRows"></ol>
+        <div class="zoom" role="group" aria-label="Loupe size">
+          <button type="button" class="btn small" id="closer">Closer</button>
+          <button type="button" class="btn small" id="wider">Wider</button>
+          <button type="button" class="btn small" id="marksToggle" aria-pressed="false">Hide marks</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="places" aria-labelledby="placesTitle">
+      <h2 id="placesTitle">Look here</h2>
+      <ol id="places"></ol>
+    </section>
+  </main>
+
+  <main class="bench" id="bench" hidden aria-labelledby="benchTitle">
+    <header class="bench-bar">
+      <button type="button" class="btn dark" id="benchClose">Back</button>
+      <h1 class="sr" id="benchTitle" tabindex="-1">Prepare photos</h1>
+      <ol class="steps" id="steps">
+        <li><button type="button" data-step="photos"><b>1</b> Photos</button></li>
+        <li><button type="button" data-step="corners"><b>2</b> Corners</button></li>
+        <li><button type="button" data-step="cover"><b>3</b> Cover</button></li>
+      </ol>
+      <button type="button" class="btn yellow" id="buildBtn" disabled>Build board</button>
+    </header>
+
+    <p class="notice" id="notice" role="alert" hidden></p>
+
+    <section class="pane-photos" id="panePhotos" aria-label="Add and order photos">
+      <div class="intake" id="intake">
+        <h2>Add 2 to 4 photos of one board.</h2>
+        <p>They stay on this device. JPEG, PNG or WebP, up to 30 MB each.</p>
+        <label class="btn yellow file"><input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple><span>Choose photos</span></label>
+        <p class="drop-hint">Or drop them here.</p>
+      </div>
+      <p class="order-note" id="orderNote" hidden>Check the order. The oldest photo goes first.</p>
+      <ol class="slots" id="slots"></ol>
+      <div class="pane-foot">
+        <button type="button" class="btn dark" id="clearAll">Clear all</button>
+        <button type="button" class="btn yellow" id="toCorners" disabled>Mark corners</button>
+      </div>
+    </section>
+
+    <section class="pane-stage" id="paneStage" aria-label="Edit one photo" hidden>
+      <p class="help" id="stageHelp" aria-live="polite"></p>
+      <div class="stage" id="stage">
+        <canvas id="stageCanvas" tabindex="-1"></canvas>
+        <div class="pins" id="pins"></div>
+      </div>
+      <div class="tools">
+        <div class="tool-group" id="coverTools">
+          <fieldset class="switch">
+            <legend class="sr">Tool</legend>
+            <label><input type="radio" name="tool" value="paint" checked><span>Cover</span></label>
+            <label><input type="radio" name="tool" value="erase"><span>Erase</span></label>
+          </fieldset>
+          <label class="size">Size <input type="range" id="brushSize" min="1" max="12" step="0.25" value="4"></label>
+        </div>
+        <label class="shape" id="shapeTool">Board shape
+          <select id="shape">
+            <option value="auto">Auto</option>
+            <option value="1.3333">4:3</option>
+            <option value="1.5">3:2</option>
+            <option value="1.6">16:10</option>
+            <option value="1.7778">16:9</option>
+            <option value="2">2:1</option>
+          </select>
+        </label>
+        <div class="tool-group">
+          <button type="button" class="btn dark" id="undo">Undo</button>
+          <button type="button" class="btn dark" id="redo">Redo</button>
+          <button type="button" class="btn dark" id="resetFrame">Reset</button>
+        </div>
+        <button type="button" class="btn yellow next" id="next">Next photo</button>
+      </div>
+      <ol class="thumbs" id="thumbs" aria-label="Photos, oldest first"></ol>
+    </section>
+  </main>
+
+  <dialog id="lineDialog" aria-labelledby="lineTitle">
+    <div class="audit-header">
+      <h2 id="lineTitle">Was it all there at once?</h2>
+      <button class="btn small" id="lineClose" type="button" autofocus>Close</button>
+    </div>
+    <div class="audit-tabs" aria-label="Choose a board" role="group">
+      <button type="button" id="lineMain" class="btn small" aria-pressed="true">This board</button>
+      <button type="button" id="lineStory" class="btn small" aria-pressed="false">Try the art show puzzle</button>
+    </div>
+    <p id="lineWait" role="status" hidden></p>
+    <div id="lineBody" class="audit-layout">
+      <section class="audit-left" aria-label="Choose a line">
+        <p id="linePrompt"></p>
+        <canvas id="linePicker" tabindex="0" role="application" aria-label="Select a box to check" aria-describedby="lineKeys lineCoordinates"></canvas>
+        <div class="audit-tools">
+          <button type="button" class="btn small" id="lineReset">First box</button>
+          <button type="button" class="btn small" id="lineAll">Whole board</button>
+        </div>
+        <p id="lineKeys">Drag a box, or use arrow keys to move it. Hold Shift with an arrow to resize.</p>
+        <div id="lineThumbs"></div>
+      </section>
+      <section class="audit-right" aria-label="Evidence from the photos">
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="lineResult"></h3>
+          <p id="lineExplain"></p>
+          <p class="sr" id="lineCoordinates"></p>
+        </div>
+        <ol id="lineRows"></ol>
+        <p id="lineUnmarked" hidden></p>
+        <p id="lineLimit">Stripes hide blocked areas. Only the box and its visible source strips go into this PNG. Check your masks before sharing.</p>
+        <button type="button" class="btn small solid" id="lineSave">Save evidence PNG</button>
+        <p id="lineMessage" role="status"></p>
+      </section>
+    </div>
+  </dialog>
+  <p class="sr" id="live" role="status"></p>
+  <p class="boot-note" id="bootNote">Still blank? Browsers block modules on file pages. Run <code>node serve.mjs</code> and open <code>http://127.0.0.1:4173</code>.</p>
+  <noscript><p class="no-script">Afterboard needs JavaScript. Photos are processed in this browser only.</p></noscript>
+</body>
+</html>

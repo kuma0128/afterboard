@@ -1,0 +1,81 @@
+/* Compact evidence sheet */
+#board[aria-busy=true] { cursor: progress; }
+.zoom, .bar-actions { flex-wrap: wrap; }
+#marksToggle[aria-pressed=true] { background: var(--ink); color: white; }
+#board.no-marks > svg, #board.no-marks > #boardTags { display: none; }
+#boardTags, #board > #boardMarks { overflow: hidden; }
+@container (max-width: 520px) {
+  #boardTags { display: none; }
+}
+@media (max-width: 470px) {
+  .bar-actions .btn { font-size: 14px; padding-inline: 9px; }
+  .bar-actions { gap: 6px; }
+  .tabs span { font-size: 14px; padding-inline: 8px; }
+}
+@media (max-width: 360px) {
+  .bar-actions .btn { font-size: 13px; padding-inline: 6px; }
+}
+@media (min-width: 1000px) and (max-width: 1240px) {
+  .board-top { flex-wrap: wrap-reverse; gap: 5px; }
+  #boardNote { text-align: left; }
+}
+#checkLine { background: white; color: var(--ink); }
+#checkLine:hover:not(:disabled) { background: var(--ink); color: white; }
+#checkLine::before {
+  content: ""; width: 15px; height: 11px; border: 1.5px dashed currentColor;
+  display: inline-block; margin-right: 3px;
+}
+#lineDialog {
+  width: min(1120px, 96vw); max-height: 94dvh; padding: clamp(14px,2vw,26px);
+  border: 3px solid var(--ink); background: #fffdf5; color: var(--ink);
+  box-shadow: 8px 9px 0 var(--ink); overscroll-behavior: contain;
+}
+#lineDialog::backdrop { background: rgb(10 10 12 / .7); }
+body:has(#lineDialog[open]) { overflow: hidden; }
+.audit-header, .audit-tools, .audit-tabs {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.audit-header { justify-content: space-between; flex-wrap: nowrap; }
+#lineTitle { font: 700 clamp(24px,3vw,36px)/1 var(--display); letter-spacing: -.025em; }
+.audit-tabs { padding: 14px 0; margin-bottom: 15px; border-bottom: 2px solid; }
+.audit-tabs [aria-pressed=true] { background: var(--page); color: var(--ink); }
+.audit-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 26px; }
+.audit-layout > section { min-width: 0; }
+#linePicker {
+  display: block; margin: 12px auto 14px; width: 100%; max-width: var(--picker-max);
+  height: auto; outline: 1px solid var(--ink); touch-action: none; cursor: crosshair;
+}
+#linePicker:focus-visible { outline: 4px solid var(--newest); outline-offset: 1px; }
+#lineThumbs { display: flex; gap: 8px; margin-top: 10px; }
+#lineThumbs figure { margin:0; width: min(45%,169px); }
+#lineThumbs canvas { width:100%; height:auto; }
+#lineThumbs figcaption { font: 600 14px/1.4 var(--display); }
+#lineKeys, #lineLimit, #lineMessage { font-size: 14px; line-height: 1.35; margin: 9px 0; }
+#lineResult { margin: 0 0 5px; font: 700 26px/1.1 var(--display); }
+#lineResult::before {
+  content: ""; display: inline-block; margin-right: .35em; width: .52em; height: .7em;
+  background: var(--pencil); transform: skewX(-9deg);
+}
+#lineResult[data-state="current"]::before { background: #007467; }
+#lineResult[data-state="earlier"]::before { background: #fbb900; }
+#lineRows { margin-top: 16px; display: grid; gap: 12px; }
+#lineRows li { display:grid; grid-template-columns: 1fr; gap:4px; }
+#lineRows .strip-label { display:flex; flex-wrap:wrap; align-items: baseline; gap:4px 9px; font: 400 15px/1.15 var(--display); }
+#lineRows canvas {
+  background: #ededec; width: 100%; height: auto; max-height: 174px; object-fit: contain; outline: 1px solid #444;
+}
+#saveBtn { white-space: nowrap; }
+@media (max-width:770px) {
+  .audit-layout { grid-template-columns: 1fr; gap: 8px; }
+  #lineThumbs { display:none; }
+  #linePicker { width:min(100%,380px); margin: 8px auto; }
+  #lineDialog { width: 95vw; max-width: 96vw; padding:12px; }
+  .audit-tabs { gap:5px; padding-block:9px; margin-bottom: 9px; }
+  #lineDialog .btn.small { font-size:14px; padding-inline:9px; }
+  #lineKeys { font-size:13px; }
+  #linePrompt,#lineExplain { font-size: 15px; }
+  #lineResult { font-size: 22px; }
+  #lineRows { gap:9px; margin-top:10px; }
+}
+#lineUnmarked { margin-top: 10px; padding: 7px 9px; border-left: 4px solid var(--page); font-size: 14px; }
+.head.check-again p { font-weight: 600; }

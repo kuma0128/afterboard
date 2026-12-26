@@ -1,0 +1,450 @@
+/* The editor. Dark, so photos are the brightest thing on screen. */
+
+.bench {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--film);
+  color: #f4f4f2;
+}
+
+.bench :focus-visible {
+  outline-color: var(--page);
+  box-shadow: none;
+}
+
+.bench #benchTitle:focus-visible {
+  outline: none;
+}
+
+.bench-bar {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--film-line);
+}
+
+.steps {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.steps button {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: #f4f4f2;
+  font: 600 16px/1 var(--display);
+  cursor: pointer;
+}
+
+.steps b {
+  margin-right: 3px;
+  color: var(--page);
+}
+
+.steps button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.steps button[aria-current="step"] {
+  border-bottom-color: var(--page);
+}
+
+.notice {
+  padding: 11px 16px;
+  background: var(--pencil);
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Photos ---------- */
+
+.pane-photos {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 20px 16px 28px;
+}
+
+.intake {
+  padding: 18px;
+  border: 2px dashed #77777c;
+}
+
+.intake.over {
+  border-color: var(--page);
+  background: #1c1a12;
+}
+
+.intake h2 {
+  font: 700 30px/1.12 var(--display);
+  font-stretch: 87.5%;
+}
+
+.intake > p {
+  margin-top: 6px;
+}
+
+.intake .file {
+  position: relative;
+  min-height: 48px;
+  margin-top: 14px;
+  padding: 0 22px;
+  font-size: 18px;
+}
+
+.file input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file:focus-within {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.intake.off .file {
+  opacity: 0.45;
+}
+
+.drop-hint {
+  display: none;
+}
+
+.order-note {
+  margin-top: 18px;
+  color: var(--page);
+  font: 600 18px/1.3 var(--display);
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 12px;
+  margin-top: 16px;
+}
+
+.slot-photo {
+  display: grid;
+  place-items: center;
+  height: 150px;
+  background: #1c1c1e;
+}
+
+.slot-photo canvas {
+  max-width: 100%;
+  max-height: 150px;
+}
+
+.slot.empty .slot-photo {
+  background: none;
+  outline: 1px solid var(--film-line);
+  outline-offset: -1px;
+}
+
+.slot.empty {
+  color: #a5a5a8;
+}
+
+.slot > p {
+  margin-top: 8px;
+  color: var(--page);
+  font: 600 15px/1.2 var(--display);
+}
+
+.slot.empty > p {
+  color: inherit;
+}
+
+.slot b {
+  font-size: 18px;
+}
+
+.slot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.slot-actions .btn {
+  padding: 0 9px;
+}
+
+.pane-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ---------- Corners and cover ---------- */
+
+.pane-stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.help {
+  padding: 10px 16px;
+  font: 600 19px/1.25 var(--display);
+}
+
+.help.warn {
+  background: var(--pencil);
+}
+
+.stage {
+  position: relative;
+  flex: 1 1 340px;
+  min-height: 300px;
+  background: #050506;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage canvas:focus-visible {
+  outline-offset: -3px;
+}
+
+.pins {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pin {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  transform: translate(-50%, -50%);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 16px;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tools .btn {
+  padding: 0 12px;
+}
+
+.tools .next {
+  margin-left: auto;
+  padding: 0 18px;
+}
+
+.switch {
+  display: flex;
+  min-width: 0;
+  border: 2px solid #6b6b70;
+  border-radius: 2px;
+}
+
+.switch label {
+  position: relative;
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.switch span {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 13px;
+  font: 600 16px/1 var(--display);
+}
+
+.switch input:checked + span {
+  background: #f4f4f2;
+  color: var(--ink);
+}
+
+.switch input:focus-visible + span {
+  outline: 3px solid var(--page);
+  outline-offset: 2px;
+}
+
+.size,
+.shape {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 16px/1 var(--display);
+}
+
+.size input {
+  width: 116px;
+  height: 32px;
+  accent-color: var(--page);
+}
+
+.shape select {
+  min-height: 40px;
+  padding: 0 8px;
+  border: 2px solid #6b6b70;
+  border-radius: 2px;
+  background: var(--film);
+}
+
+.thumbs {
+  display: flex;
+  gap: 10px;
+  padding: 10px 16px 14px;
+  overflow-x: auto;
+  border-top: 1px solid var(--film-line);
+}
+
+.thumbs button {
+  display: grid;
+  gap: 6px;
+  width: 112px;
+  padding: 5px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: #f4f4f2;
+  font: 400 14px/1.2 var(--display);
+  text-align: left;
+  cursor: pointer;
+}
+
+.thumbs canvas {
+  max-width: 100%;
+  max-height: 62px;
+}
+
+.thumbs b {
+  color: var(--page);
+}
+
+.thumbs button[aria-current] {
+  border-bottom-color: var(--page);
+}
+
+@media (min-width: 1000px) {
+  .bench-bar {
+    grid-template-columns: 1fr auto 1fr;
+    padding: 8px 24px;
+  }
+
+  .bench-bar #benchClose {
+    justify-self: start;
+  }
+
+  .bench-bar #buildBtn {
+    justify-self: end;
+  }
+
+  .steps {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .pane-photos {
+    padding: 32px 24px;
+  }
+
+  .intake {
+    padding: 26px 28px;
+  }
+
+  .intake h2 {
+    font-size: 40px;
+  }
+
+  .intake .file {
+    margin-right: 14px;
+  }
+
+  .drop-hint {
+    display: inline-block;
+  }
+
+  .slots {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .slot-photo {
+    height: 190px;
+  }
+
+  .slot-photo canvas {
+    max-height: 190px;
+  }
+
+  .help,
+  .tools,
+  .thumbs {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .pane-stage {
+    height: calc(100vh - 60px);
+  }
+
+  .thumbs canvas {
+    max-height: 52px;
+  }
+}
+
+/* On phones the thumbnails give their space to the photo. */
+@media (max-width: 999px) {
+  .thumbs canvas {
+    display: none;
+  }
+
+  .thumbs button {
+    width: auto;
+    min-height: 44px;
+    align-items: center;
+    white-space: nowrap;
+  }
+}
